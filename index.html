@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>☠️Criminal Organization☠️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 12px;
+    background: #090909;
+    color: white;
+    font-family: Tahoma, Arial, sans-serif;
+    text-align: center;
+}
+
+.poster {
+    max-width: 750px;
+    margin: auto;
+    padding: 25px;
+    background: linear-gradient(145deg, #181818, #300000, #111);
+    border: 4px solid #b90000;
+    border-radius: 15px;
+    box-shadow: 0 0 30px #a00000;
+}
+
+.warning {
+    color: #ffcc00;
+    font-size: 23px;
+    font-weight: bold;
+    animation: flash 1s infinite alternate;
+}
+
+@keyframes flash {
+    from { opacity: 1; }
+    to { opacity: .45; }
+}
+
+h1 {
+    color: red;
+    font-size: 42px;
+    text-shadow: 3px 3px 8px black;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #ffcc00;
+    border-bottom: 2px solid red;
+    padding-bottom: 10px;
+    margin-top: 30px;
+}
+
+.name-input {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    direction: rtl;
+    gap: 5px;
+    background: #a00000;
+    padding: 0px 0px;
+    border-radius: 10px;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.name-input span {
+    font-size: 30px;
+    flex-shrink: 0;
+    line-height: 0;
+}
+
+#personName {
+    width: 1ch;
+    min-width: 1ch;
+    field-sizing: content;
+    max-width: 70vw;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffcc00;
+    font-family: Tahoma;
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.2;
+}
+
+#personName::placeholder {
+    color: #ffcc00;
+    opacity: 1;
+}
+
+.photo-box {
+    margin: 25px auto;
+    padding: 10px;
+    border: 4px dashed #ffcc00;
+    background: #222;
+    max-width: 420px;
+}
+
+#criminalPhoto {
+    display: none;
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+}
+
+.upload {
+    display: inline-block;
+    padding: 13px 20px;
+    background: #ffcc00;
+    color: black;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.caption {
+    color: #ffcc00;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.jokes {
+    background: #222;
+    border-right: 5px solid red;
+    padding: 18px;
+    text-align: right;
+    line-height: 2.2;
+    border-radius: 8px;
+}
+
+.jokes p {
+    border-bottom: 1px dashed #555;
+    padding-bottom: 8px;
+}
+
+.crimes {
+    background: #310000;
+    padding: 20px;
+    border: 2px solid red;
+    border-radius: 10px;
+    text-align: right;
+    line-height: 2.3;
+}
+
+.crimes li::marker {
+    color: #ffcc00;
+}
+
+.final-warning {
+    margin-top: 30px;
+    padding: 20px;
+    background: #b00000;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    font-size: 23px;
+    line-height: 1.8;
+}
+
+.footer {
+    margin-top: 25px;
+    color: #aaa;
+    font-size: 12px;
+}
+.upload {
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    box-shadow: 0 5px 0 #997700;
+    user-select: none;
+}
+
+.upload:active {
+    transform: translateY(5px) scale(0.96);
+    box-shadow: 0 0 0 #997700;
+}
+</style>
+</head>
+
+<body>
+
+<div class="poster">
+
+<div class="warning">
+🚨 ⚠️ تحذير هام للغاية ⚠️ 🚨
+</div>
+
+<h1>الرجل الذي حيّر العالم☠️</h1>
+
+<style>
+#personName {
+    width: 100%;
+    padding: 15px;
+    background: #a00000;
+    color: #ffcc00;
+    border: none;
+    border-radius: 10px;
+    font-family: Tahoma;
+    font-size: 30px;
+    font-weight: bold;
+    text-align: center;
+    outline: none;
+}
+
+#personName::placeholder {
+    color: #ffcc00;
+    opacity: 1;
+}
+
+</style>
+
+<div class="name-input">
+
+    <span>🚨</span>
+
+    <input
+        type="text"
+        id="personName"
+        placeholder="اكتب اسم المتهم"
+        maxlength="70"
+    >
+
+    <span>⚠️</span>
+
+</div>
+<p id="wantedTitle">المطلوب رقم 001 — شخصية مجرمة لا تعرف الرحمة 💀🆘</p>
+
+<div class="photo-box">
+
+<img id="criminalPhoto" alt="صورة الشخصية">
+
+<p id="placeholder">
+📸 الصورة لم يتم تحميلها بعد
+</p>
+
+<label class="upload" for="photoInput">
+أدخل صورة للمتهم 💀
+</label>
+
+<input type="file" id="photoInput"
+accept="image/*" hidden>
+
+</div>
+<p class="caption" style="
+    color: red;
+    font-size: 23px;
+    font-weight: bold;
+    text-shadow: 0 0 8px darkred;
+">
+    😭☠️ الرجل الذي أبكى الملايين ☠️😭
+</p>
+
+<h2>📜نبذة تاريخية عن المجرم💀</h2>
+
+<div class="jokes">
+
+<p>☠️ ظهر فجأة دون سابق إنذار.</p>
+
+<p>💀 تسبب في اختفاء العديد من المحافظ.</p>
+
+<p>👹 لا يعترف بوجود كلمة «هستنى شوية».</p>
+
+<p>🚨 يسرق و ينهب بدون تردد.</p>
+
+<p>🆘 تشير التقارير إلى أنه متورط فى قضايا عديده مثل تجاره الأعضاء و المخدرات و الممنوعات و  غيرها من الأعمال المشبوهه</p>
+
+<p>⚠️ كما افادت التقارير الى انه يخطف الاطفال من عمر 5 الى 10 سنوات ليبيع كلاويهم أعضاء .</p>
+
+</div>
+
+<h2>🔴 سجله الاجرامى🔴</h2>
+
+<div class="crimes">
+
+<ul>
+<li>سرقة محافظ العديد من الاشخاص</li>
+
+<li>شوهد مرات عديد و هو يسرق اجره المواصلات فى المكروباص.</li>
+<li>يسرق شواحن بعض الناس.</li>
+<li>حرامى شباشب متمرس حيث انه متهم بإخفاء فردة شبشب من امام الجامع وترك الأخرى في مسرح الجريمة.</li>
+<li>إنتحل شخصيه دكتور و عمل عمليه الزائده لمريض قلب مما ادى لوفاته.</li>
+<li>قبض عليه متلبسًا و هو يُجَهِّز صفقه سلاح و آثار.</li>
+</ul>
+
+</div>
+
+<h2>🧠 مستوى الخطورة</h2>
+
+<p style="font-size:25px;color:red">
+☠️☠️☠️☠️☠️
+</p>
+<p style="font-size: 16px; font-weight: bold;">
+🚨💰 شديد الخطورة على الفلوس والمحافظ والعيال الصغيرة! 👶☠️
+</p>
+<div class="final-warning">
+
+🚨⚠️ احذرووووا! احذرووووا! احذرووووا! ⚠️🚨
+
+<br>
+
+إذا رأيت هذا المجرم في أي مكان...
+
+<br>
+
+الرجاء ابلاغ السلطات المعنيه و اطلب له مستشفى العباسيه و الشركه الألمانيه فوراً بعد ان تتف عليه و تشتمه.
+<br>
+
+ولا تستفزه بأى شكل من الأشكال لأنه مجنون و سيكوباتى و يمكن أن يزقلك بطوبه و يفتح لك دماغك!
+
+<br>
+
+☠️💀👹🆘🚨⚠️
+<div class="footer">
+    جميع الحقوق محفوظه لدار«منظمه إجراميه» للنشر و التوزيع.
+    <br>
+    <p id="classifiedFile">☠️CLASSIFIED FILE — 001💀</p>
+</div><script>
+const input = document.getElementById("photoInput");
+const photo = document.getElementById("criminalPhoto");
+const placeholder = document.getElementById("placeholder");
+
+input.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (file) {
+        const imageURL = URL.createObjectURL(file);
+        photo.src = imageURL;
+        photo.style.display = "block";
+        placeholder.style.display = "none";
+    }
+});
+</script>
+<script>
+const number = Math.floor(Math.random() * 999) + 1;
+const formattedNumber = String(number).padStart(3, "0");
+
+document.getElementById("wantedTitle").textContent =
+"المطلوب رقم " + formattedNumber +
+" — شخصية مجرمة لا تعرف الرحمة 💀🆘";
+
+document.getElementById("classifiedFile").textContent =
+"☠️CLASSIFIED FILE — " + formattedNumber + "💀";
+</script>
+</body>
+</html>
